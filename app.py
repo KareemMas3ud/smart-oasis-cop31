@@ -620,7 +620,22 @@ with map_col:
                 unsafe_allow_html=True)
 
     fmap = folium.Map(location=NEW_VALLEY_CENTER, zoom_start=7,
-                      tiles="CartoDB dark_matter", prefer_canvas=True)
+                      tiles=None, prefer_canvas=True)
+
+    folium.TileLayer(
+        tiles="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attr="&copy; Esri",
+        name="Esri Dark Gray Base",
+        max_zoom=16,
+    ).add_to(fmap)
+
+    folium.TileLayer(
+        tiles="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri",
+        name="Esri Dark Gray Labels",
+        overlay=True,
+        max_zoom=16,
+    ).add_to(fmap)
 
     folium.Polygon(
         locations=NEW_VALLEY_POLYGON,
@@ -679,9 +694,9 @@ with map_col:
         ).add_to(fmap)
 
     fmap.get_root().html.add_child(folium.Element("""
-    <div style="position:fixed;bottom:20px;left:20px;z-index:1000;
+    <div style="position:fixed;bottom:28px;left:14px;z-index:1000;
          background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.3);
-         border-radius:10px;padding:12px 16px;font-family:Inter,sans-serif;
+         border-radius:10px;padding:10px 14px;font-family:Inter,sans-serif;
          font-size:12px;color:#e2e8f0;">
       <b style="color:#38bdf8;">📍 Node Status</b><br>
       <span style="color:#34d399;">● Optimal</span>&nbsp;&nbsp;
